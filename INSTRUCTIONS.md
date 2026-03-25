@@ -16,7 +16,7 @@ Nginx handles filtering via njs, Node.js handles the logic using the original Ty
 | File | Description |
 |------|-------------|
 | `nginx.conf` | Nginx configuration with njs support |
-| `filter.js` | NJS script for filtering Caliper events |
+| `filter.js` | NJS script for filtering Caliper events and publishing to Solace |
 | `server.js` | Node.js backend that publishes to Solace |
 | `Dockerfile` | Single container with Nginx + Node.js |
 | `solace-rest-publisher.ts` | Original Zuplo code (reference) |
@@ -24,7 +24,7 @@ Nginx handles filtering via njs, Node.js handles the logic using the original Ty
 
 ## Quick Start
 
-### Local Development
+### Run with Docker
 
 ```bash
 # Install dependencies
@@ -108,13 +108,3 @@ Events are allowed if they match ANY of these conditions:
 3. **Task Completion**: `data[].type === "AssignableEvent"` AND `data[].action === "Completed"`
 
 All other events return `204 No Content` (silently ignored).
-
-## Docker Compose (Alternative)
-
-You can also use docker-compose for easier management:
-
-```bash
-docker compose up --build
-```
-
-See `docker-compose.yml` for configuration.

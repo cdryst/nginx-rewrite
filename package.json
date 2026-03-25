@@ -1,0 +1,24 @@
+{
+  "name": "nginx-rewrite",
+  "version": "1.0.0",
+  "main": "filter.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cdryst/nginx-rewrite.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cdryst/nginx-rewrite/issues"
+  },
+  "homepage": "https://github.com/cdryst/nginx-rewrite#readme",
+  "description": "",
+  "dependencies": {
+    "fastify": "^5.8.4"
+  }
+}

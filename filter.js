@@ -61,27 +61,17 @@ function handler(r) {
     }
 
     const path = resolveSolacePath(body);
-    const username = process.env.SOLACE_USERNAME;
-    const password = process.env.SOLACE_PASSWORD;
-    const deliveryMode = (process.env.SOLACE_DELIVERY_MODE || "direct").trim().toLowerCase();
 
-    if (!path || !username || !password) {
-        r.return(500, JSON.stringify({
-            message: "Faltan variables de entorno de Solace",
-            pathExists: !!path,
-            usernameExists: !!username,
-            passwordExists: !!password
-        }));
+    if (!path) {
+        r.return(204);
         return;
     }
 
-    const authHeader = "Basic " + btoa(username + ":" + password);
-
-    r.subrequest(path, {
+    r.subrequest("/backend", {
+        method: 'POST',
         body: bodyText,
         headers: {
-            "Authorization": authHeader,
-            "Solace-Delivery-Mode": deliveryMode
+            "Content-Type": "application/json"
         }
     }, function(reply) {
         r.return(reply.status, reply.responseText);
